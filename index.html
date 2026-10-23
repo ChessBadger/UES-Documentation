@@ -1001,6 +1001,206 @@
           </ul>
         </section>
 
+        <section id="inventory-review">
+          <h3>Inventory Review</h3>
+          <p>
+            Select <strong>Inventory Review</strong> in the main window to
+            investigate item totals across the current inventory. It compares
+            current counts with balance on hand (BOH), a previous inventory, or
+            both, and suggests a short list of items to check.
+          </p>
+          <div class="callout warn">
+            <strong>A recommendation is a reason to investigate.</strong>
+            It does not prove a count is wrong. Check the item, its locations,
+            and the available evidence before changing quantities.
+          </div>
+
+          <h4>Choose the comparison</h4>
+          <ul>
+            <li>
+              <strong>Current</strong> is the item's total in the current final
+              file. <strong>BOH</strong> comes from the customer master.
+              <strong>Previous</strong> comes from the previous inventory
+              backup. A dash means that source has no matching item; it is not a
+              zero count.
+            </li>
+            <li>
+              Use <strong>Compare</strong> to select
+              <strong>BOH + Previous</strong>, <strong>BOH only</strong>, or
+              <strong>Previous only</strong>. Only available comparisons are
+              offered.
+            </li>
+            <li>
+              The window uses <span class="kbd">final_prior.dbf</span> from the
+              current backup when available, or a previous backup already chosen
+              for this inventory during the app session. Use
+              <strong>Choose Previous Inventory...</strong> to select another
+              ZIP. If neither reference is available, choose a previous backup
+              to begin.
+            </li>
+          </ul>
+
+          <h4>Read the recommendations and evidence</h4>
+          <p>
+            <strong>Recommended shortlist</strong> prioritizes the strongest
+            findings and is capped at 15 items. The review looks for problems
+            such as blank SKUs, negative counts, unexpected fractions, possible
+            case-pack or missing-zero entries, and suspicious location patterns.
+            Differences between totals need supporting evidence to become a
+            recommendation. Unreliable BOH or an unusual previous inventory can
+            explain a difference without making today's count wrong.
+          </p>
+          <ul>
+            <li>
+              <strong>Likely entry mistake:</strong> a direct problem in the
+              current count data.
+            </li>
+            <li>
+              <strong>Worth checking:</strong> supporting evidence justifies
+              reviewing the current count.
+            </li>
+            <li>
+              <strong>Unusual, uncertain:</strong> an unusual value with less
+              conclusive evidence.
+            </li>
+            <li>
+              <strong>No action:</strong> not on the recommended work list.
+              Other findings remain available under Everything.
+            </li>
+          </ul>
+          <p>
+            Select a row to read <strong>Start here</strong> and
+            <strong>Why it is shown</strong> in the details panel. Expand
+            <strong>Numbers and comparisons</strong> for the totals and
+            variances.
+            <strong>Where it was counted — current and previous</strong> lists
+            locations, areas, quantities, and employees. Previous rows have a
+            different background. <strong>Open this location</strong>, or a
+            double-click on a location row, opens Details for that location in
+            the current inventory. The review reloads when Details closes. The
+            <strong>?</strong> button explains the recommendation rules.
+          </p>
+
+          <h4>Find items beyond the shortlist</h4>
+          <p>
+            Set <strong>Show</strong> to <strong>Everything</strong> for the
+            full comparison or <strong>Reviewed</strong> for items already
+            accepted during BOH review. Typing a search while on Recommended
+            shortlist also searches beyond the shortlist. Searches ignore letter
+            case; combine terms with spaces to require all of them to match.
+          </p>
+          <ul>
+            <li>
+              <span class="kbd">sku:12345</span> searches SKU text;
+              <span class="kbd">loc:101</span> and
+              <span class="kbd">area:10</span> search current and previous
+              locations.
+            </li>
+            <li>
+              <span class="kbd">employee:42</span> searches current employees;
+              <span class="kbd">category:"Soft Drinks"</span> searches a
+              category phrase.
+            </li>
+            <li>
+              <span class="kbd">missing</span> finds items with no current
+              count; <span class="kbd">reviewed</span> finds BOH-reviewed items.
+            </li>
+            <li>
+              <span class="kbd">qty&gt;10</span>,
+              <span class="kbd">pct&gt;25</span>, and
+              <span class="kbd">$&gt;50</span> find absolute variances greater
+              than those values against an active reference.
+            </li>
+          </ul>
+          <p>
+            Enable <strong>More filters</strong> to use your own criteria in
+            place of the Show selection. Choose a category, minimum quantity,
+            percent, or dollar variance, and a status such as Changed, Current
+            only, BOH only, Previous only, Shared, or Reviewed. Leave thresholds
+            blank to avoid a minimum. When several thresholds are entered, they
+            must all be met against at least one active reference. Search still
+            applies. Disable More filters to return to the Show selection.
+          </p>
+          <p>
+            Percent variance uses the size of both counts:
+            <span class="kbd"
+              >200 × |current − reference| ÷ max(1, |current| +
+              |reference|)</span
+            >. Dollar variance is the absolute quantity difference multiplied by
+            the item's absolute unit price. Missing current counts do not match
+            variance thresholds; use <strong>missing</strong> to find them.
+          </p>
+
+          <h4>Make a BOH decision</h4>
+          <ul>
+            <li>
+              <strong>Accept Current</strong> keeps quantities and marks the
+              item's current records as reviewed.
+            </li>
+            <li>
+              <strong>Use BOH</strong> replaces the item's current total with
+              its BOH quantity and marks it reviewed, after confirmation.
+            </li>
+            <li>
+              <strong>Set Quantity...</strong> sets a final total of zero or
+              greater for one selected item and marks it reviewed.
+            </li>
+            <li>
+              <strong>Undo Last Decision</strong> restores quantities and review
+              markers for the most recent decision made in this window,
+              including a bulk decision. It is a single undo, not a history of
+              all edits.
+            </li>
+          </ul>
+          <div class="callout warn">
+            <strong>These decisions write to the current final file.</strong>
+            BOH and previous inventory remain read-only. Setting a total can
+            change several current count records: increases go to the largest
+            record; reductions work down from the largest records without taking
+            them below zero. Use the location's Details window when a correction
+            needs to be made at a specific location.
+          </div>
+          <p>
+            Decisions require an active BOH comparison, one positive BOH record,
+            existing nonnegative current records, and a current total that
+            differs from BOH and has not already been reviewed. Missing items
+            must be investigated or added through the normal count workflow. Use
+            Ctrl+click, Shift+click, or drag across rows to select several
+            items; Accept Current and Use BOH apply to eligible selected items
+            only. If the inventory changes outside this window, the list
+            refreshes before another decision can be made.
+          </p>
+
+          <h4>Print a review list</h4>
+          <p>
+            Select rows and choose <strong>Print Selected</strong> to create a
+            PDF and open its preview. Double-click an item in the main list to
+            lock or unlock it for printing. When any locks exist,
+            <strong>Print Locked</strong> uses the locked items, including items
+            hidden by filters. Use <strong>Clear print locks</strong> to return
+            to printing the selection. PDFs are saved in
+            <span class="kbd">Documents\InventoryReviewReports</span>.
+          </p>
+
+          <h4>PDI singles</h4>
+          <p>
+            For PDI customers, enable <strong>PDI singles</strong> to combine
+            linked singles and package SKUs under one product. The list shows
+            <strong>Product ID</strong>, counted <strong>Singles</strong>, and
+            <strong>Master balance</strong>. The details panel breaks down the
+            linked packages and where each SKU was counted. For example, two
+            mapped six-packs plus three singles contribute 15 singles.
+          </p>
+          <p>
+            The master balance is not live and may differ from the customer's
+            latest sheet. Previous singles are calculated using the current
+            package mappings. <strong>Unknown</strong> means package conversion
+            needs review. Grouped BOH decisions are disabled; double-click a
+            current package count to open its original SKU and location for
+            editing. Turning this mode on switches Show to Everything.
+          </p>
+        </section>
+
         <section id="finalize">
           <h3>Finalize</h3>
           <p>
@@ -1791,21 +1991,43 @@
       // ===== Release / Changelog data =====
       const UES_RELEASES = [
         {
+          version: "5.1.3",
+          date: "2026-10-06",
+          title: "Enhancements and Varasto Testing",
+          highlights: [
+            "Manager reports: Changed locations now have priors hidden",
+            "Fixed bug where recounts were lost or inadvertently cleared.",
+            "Count reconcilation window can now restore items deleted in modas.",
+          ],
+        },
+        {
+          version: "5.0.5",
+          date: "2026-10-06",
+          title: "Enhancements and Varasto Testing",
+          highlights: [
+            "Add custom Kroger Price File Import",
+            "Recount tags now change to 'Recounted' after the area is exported to manager reports.",
+            "UES Mobile: Managers will now see when a location has been recounted by the supervisor prior to the export.",
+          ],
+        },
+        {
           version: "5.0.0",
           date: "2026-09-30",
           title: "Modas enhancements & Bug fixes",
           highlights: [
             "Improved performance when using clear/restore",
             "Added United parity for importing price files and customer specific exports.",
+            "Inventory Review can now combine singles and pack quantities into a single balance for PDI customers.",
+            "Import Wintakes: Added options for re-importing/overwriting uploads and marking uploads to skip.",
           ],
           groups: [
             {
               title: "Modas",
               items: [
-                "Enhanced options when plugging CK65 into computer.",
-                "Improved performance when exporting modas data",
-                "In app viewing/editing for modas RescueMe.",
-                "Added option to restore modas specific account settings.",
+                "More options when plugging CK65 into computer.",
+                "Improved performance when exporting Modas data.",
+                "In app viewing/editing for Modas RescueMe.",
+                "Added option to restore customer specific Modas settings.",
               ],
             },
           ],
